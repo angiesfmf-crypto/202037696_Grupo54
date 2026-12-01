@@ -1,21 +1,43 @@
-# ==================================================
-# PROYECTO INTEGRADOR - TAREA 5
-# LENGUAJES INTERPRETADOS
-# GRUPO 54
-# ==================================================
-
 import os
 import time
 
 
-# ------------------------------------------
-# COLORES ANSI
-# ------------------------------------------
+def limpiar():
+    os.system("cls" if os.name == "nt" else "clear")
 
-ROJO = "\033[91m"
-VERDE = "\033[92m"
-AMARILLO = "\033[93m"
-AZUL = "\033[94m"
-MAGENTA = "\033[95m"
-CYAN = "\033[96m"
-BLANCO = "\
+
+def escribir(texto, velocidad=0.03):
+    for letra in texto:
+        print(letra, end="", flush=True)
+        time.sleep(velocidad)
+    print()
+
+
+def pausa():
+    input("\nPresione ENTER para continuar...")
+
+
+def linea():
+    print("═" * 70)
+
+
+def titulo(texto):
+    limpiar()
+    linea()
+    print(texto.center(70))
+    linea()
+
+
+# --------------------------------------------------
+# PORTADA
+# --------------------------------------------------
+
+def portada():
+
+    titulo("PROYECTO INTEGRADOR - TAREA 5")
+
+    print("""
+██╗      ███████╗███╗   ██╗ ██████╗ ██╗   ██╗ █████╗      ███████╗
+██║      ██╔════╝████╗  ██║██╔════╝ ██║   ██║██╔══██╗     ██╔════╝
+██║      █████╗  ██╔██╗ ██║██║  ███╗██║   ██║███████║     ███████╗
+██║      ██
