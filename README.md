@@ -1,4 +1,4 @@
-# 202037696_Grupo54_Tarea5
+# 202037696_Grupo54
 
 Repositorio colaborativo correspondiente a la Tarea 5 del curso Lenguajes Interpretados.
 
