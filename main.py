@@ -1,277 +1,333 @@
-import os
-import time
+import tkinter as tk
+from tkinter import ttk
 
+# ====================================================
+# CONFIGURACIÓN PRINCIPAL
+# ====================================================
+
+ventana = tk.Tk()
+ventana.title("Proyecto Integrador - Grupo 54")
+
+ventana.state("zoomed")
+
+ventana.configure(bg="#0f172a")
+
+# ====================================================
+# COLORES
+# ====================================================
+
+FONDO = "#0f172a"
+MENU = "#1e293b"
+BOTON = "#2563eb"
+BOTON_HOVER = "#3b82f6"
+
+TEXTO = "white"
+TITULO = "#38bdf8"
+
+# ====================================================
+# MARCO PRINCIPAL
+# ====================================================
+
+menu_frame = tk.Frame(
+    ventana,
+    bg=MENU,
+    width=250
+)
+
+menu_frame.pack(
+    side="left",
+    fill="y"
+)
+
+contenido = tk.Frame(
+    ventana,
+    bg=FONDO
+)
+
+contenido.pack(
+    side="right",
+    fill="both",
+    expand=True
+)
+
+# ====================================================
+# LIMPIAR
+# ====================================================
 
 def limpiar():
-    os.system("cls" if os.name == "nt" else "clear")
 
+    for widget in contenido.winfo_children():
+        widget.destroy()
 
-def escribir(texto, velocidad=0.03):
-    for letra in texto:
-        print(letra, end="", flush=True)
-        time.sleep(velocidad)
-    print()
+# ====================================================
+# INICIO
+# ====================================================
 
+def pantalla_inicio():
 
-def pausa():
-    input("\nPresione ENTER para continuar...")
-
-
-def linea():
-    print("═" * 70)
-
-
-def titulo(texto):
     limpiar()
-    linea()
-    print(texto.center(70))
-    linea()
 
+    titulo = tk.Label(
+        contenido,
+        text="PROYECTO INTEGRADOR\nLENGUAJES INTERPRETADOS",
+        font=("Segoe UI", 28, "bold"),
+        bg=FONDO,
+        fg=TITULO
+    )
 
-# --------------------------------------------------
-# PORTADA
-# --------------------------------------------------
+    titulo.pack(pady=40)
 
-def portada():
+    texto = """
+GRUPO 54
 
-    titulo("PROYECTO INTEGRADOR - TAREA 5")
-
-    print("""
-██╗      ███████╗███╗   ██╗ ██████╗ ██╗   ██╗ █████╗      ███████╗
-██║      ██╔════╝████╗  ██║██╔════╝ ██║   ██║██╔══██╗     ██╔════╝
-██║      █████╗  ██╔██╗ ██║██║  ███╗██║   ██║███████║     ███████╗
-██║      ██╔══╝  ██║╚██╗██║██║   ██║██║   ██║██╔══██║     ╚════██║
-███████╗ ███████╗██║ ╚████║╚██████╔╝╚██████╔╝██║  ██║     ███████║
-╚══════╝ ╚══════╝╚═╝  ╚═══╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═╝     ╚══════╝
-""")
-
-    escribir("Universidad Nacional Abierta y a Distancia - UNAD")
-    escribir("Curso: Lenguajes Interpretados")
-    escribir("Grupo 54")
-
-    print("\nIntegrantes:")
-    print("• Angie Katherine Eraso Eraso")
-    print("• Julio Andres Armas Pino")
-    print("• Jhon Mauricio Morales Ruales")
-
-    pausa()
-
-
-# --------------------------------------------------
-# TAREA 2
-# --------------------------------------------------
-
-def tarea2():
-
-    titulo("TAREA 2")
-
-    print("""
-┌────────────────────────────────────────────┐
-│ ESTUDIANTE: ANGIE KATHERINE ERASO ERASO    │
-└────────────────────────────────────────────┘
-""")
-
-    print("Archivo:")
-    print("control_presion_angie.py")
-    print("\n[ ESPACIO RESERVADO PARA EL CODIGO ]")
-
-    pausa()
-
-    titulo("TAREA 2")
-
-    print("""
-┌────────────────────────────────────────────┐
-│ ESTUDIANTE: JULIO ANDRES ARMAS PINO        │
-└────────────────────────────────────────────┘
-""")
-
-    print("[ PENDIENTE DE INTEGRACION ]")
-
-    pausa()
-
-    titulo("TAREA 2")
-
-    print("""
-┌────────────────────────────────────────────┐
-│ ESTUDIANTE: JHON MAURICIO MORALES RUALES   │
-└────────────────────────────────────────────┘
-""")
-
-    print("[ PENDIENTE DE INTEGRACION ]")
-
-    pausa()
-
-
-# --------------------------------------------------
-# TAREA 3
-# --------------------------------------------------
-
-def tarea3():
-
-    titulo("TAREA 3")
-
-    print("""
-┌────────────────────────────────────────────┐
-│ ESTUDIANTE: ANGIE KATHERINE ERASO ERASO    │
-└────────────────────────────────────────────┘
-""")
-
-    print("Archivo:")
-    print("diccionario_medidor_angie.py")
-    print("\n[ ESPACIO RESERVADO PARA EL CODIGO ]")
-
-    pausa()
-
-    titulo("TAREA 3")
-
-    print("""
-┌────────────────────────────────────────────┐
-│ ESTUDIANTE: JULIO ANDRES ARMAS PINO        │
-└────────────────────────────────────────────┘
-""")
-
-    print("[ PENDIENTE DE INTEGRACION ]")
-
-    pausa()
-
-    titulo("TAREA 3")
-
-    print("""
-┌────────────────────────────────────────────┐
-│ ESTUDIANTE: JHON MAURICIO MORALES RUALES   │
-└────────────────────────────────────────────┘
-""")
-
-    print("[ PENDIENTE DE INTEGRACION ]")
-
-    pausa()
-
-
-# --------------------------------------------------
-# TAREA 4
-# --------------------------------------------------
-
-def tarea4():
-
-    titulo("TAREA 4")
-
-    print("""
-┌────────────────────────────────────────────┐
-│ ESTUDIANTE: ANGIE KATHERINE ERASO ERASO    │
-└────────────────────────────────────────────┘
-""")
-
-    print("Archivo:")
-    print("filtrado_termico_optimizado_angie.py")
-    print("\n[ ESPACIO RESERVADO PARA EL CODIGO ]")
-
-    pausa()
-
-    titulo("TAREA 4")
-
-    print("""
-┌────────────────────────────────────────────┐
-│ ESTUDIANTE: JULIO ANDRES ARMAS PINO        │
-└────────────────────────────────────────────┘
-""")
-
-    print("[ PENDIENTE DE INTEGRACION ]")
-
-    pausa()
-
-    titulo("TAREA 4")
-
-    print("""
-┌────────────────────────────────────────────┐
-│ ESTUDIANTE: JHON MAURICIO MORALES RUALES   │
-└────────────────────────────────────────────┘
-""")
-
-    print("[ PENDIENTE DE INTEGRACION ]")
-
-    pausa()
-
-
-# --------------------------------------------------
-# CREDITOS
-# --------------------------------------------------
-
-def creditos():
-
-    titulo("CREDITOS")
-
-    print("""
-Integrantes:
+Integrantes
 
 • Angie Katherine Eraso Eraso
 • Julio Andres Armas Pino
 • Jhon Mauricio Morales Ruales
+"""
+
+    lbl = tk.Label(
+        contenido,
+        text=texto,
+        font=("Segoe UI", 18),
+        justify="left",
+        bg=FONDO,
+        fg=TEXTO
+    )
+
+    lbl.pack()
+
+# ====================================================
+# TAREA 2
+# ====================================================
+
+def tarea2():
+
+    limpiar()
+
+    titulo = tk.Label(
+        contenido,
+        text="TAREA 2",
+        font=("Segoe UI", 30, "bold"),
+        bg=FONDO,
+        fg="#22c55e"
+    )
+
+    titulo.pack(pady=20)
+
+    estudiantes = """
+
+ANGIE KATHERINE ERASO ERASO
+
+Control de Presión
+en Red de Gas Natural
+
+[ESPACIO RESERVADO]
+
+
+--------------------------------------------
+
+JULIO ANDRES ARMAS PINO
+
+Pendiente de integración
+
+
+--------------------------------------------
+
+JHON MAURICIO MORALES RUALES
+
+Pendiente de integración
+
+"""
+
+    texto = tk.Label(
+        contenido,
+        text=estudiantes,
+        font=("Consolas", 16),
+        justify="left",
+        bg=FONDO,
+        fg="white"
+    )
+
+    texto.pack()
+
+# ====================================================
+# TAREA 3
+# ====================================================
+
+def tarea3():
+
+    limpiar()
+
+    titulo = tk.Label(
+        contenido,
+        text="TAREA 3",
+        font=("Segoe UI", 30, "bold"),
+        bg=FONDO,
+        fg="#f59e0b"
+    )
+
+    titulo.pack(pady=20)
+
+    texto = tk.Label(
+        contenido,
+        text="""
+
+ANGIE KATHERINE ERASO ERASO
+
+Diccionario Eastron SDM630
+
+[ESPACIO RESERVADO]
+
+
+JULIO ANDRES ARMAS PINO
+
+Pendiente de integración
+
+
+JHON MAURICIO MORALES RUALES
+
+Pendiente de integración
+
+""",
+        font=("Consolas", 16),
+        bg=FONDO,
+        fg="white"
+    )
+
+    texto.pack()
+
+# ====================================================
+# TAREA 4
+# ====================================================
+
+def tarea4():
+
+    limpiar()
+
+    titulo = tk.Label(
+        contenido,
+        text="TAREA 4",
+        font=("Segoe UI", 30, "bold"),
+        bg=FONDO,
+        fg="#ef4444"
+    )
+
+    titulo.pack(pady=20)
+
+    texto = tk.Label(
+        contenido,
+        text="""
+
+ANGIE KATHERINE ERASO ERASO
+
+Optimización de Algoritmos
+
+[ESPACIO RESERVADO]
+
+
+JULIO ANDRES ARMAS PINO
+
+Pendiente de integración
+
+
+JHON MAURICIO MORALES RUALES
+
+Pendiente de integración
+
+""",
+        font=("Consolas", 16),
+        bg=FONDO,
+        fg="white"
+    )
+
+    texto.pack()
+
+# ====================================================
+# CREDITOS
+# ====================================================
+
+def creditos():
+
+    limpiar()
+
+    titulo = tk.Label(
+        contenido,
+        text="CRÉDITOS",
+        font=("Segoe UI", 30, "bold"),
+        bg=FONDO,
+        fg="#a855f7"
+    )
+
+    titulo.pack(pady=20)
+
+    texto = tk.Label(
+        contenido,
+        text="""
+PROYECTO INTEGRADOR
+
+Universidad Nacional Abierta y a Distancia
 
 Curso:
 Lenguajes Interpretados
 
-Universidad:
-UNAD
-""")
-
-    pausa()
-
-
-# --------------------------------------------------
-# MENU
-# --------------------------------------------------
-
-def menu():
-
-    while True:
-
-        titulo("MENU PRINCIPAL")
-
-        print("1. Ver Tarea 2")
-        print("2. Ver Tarea 3")
-        print("3. Ver Tarea 4")
-        print("4. Ver Proyecto Completo")
-        print("5. Creditos")
-        print("6. Salir")
-
-        opcion = input("\nSeleccione una opcion: ")
-
-        if opcion == "1":
-            tarea2()
-
-        elif opcion == "2":
-            tarea3()
-
-        elif opcion == "3":
-            tarea4()
-
-        elif opcion == "4":
-            tarea2()
-            tarea3()
-            tarea4()
-
-        elif opcion == "5":
-            creditos()
-
-        elif opcion == "6":
-
-            titulo("FIN DEL PROYECTO")
-
-            print("""
-Gracias por revisar nuestro proyecto.
-
 Grupo 54
-Lenguajes Interpretados
-UNAD
-""")
 
-            break
+2026
+""",
+        font=("Segoe UI", 18),
+        bg=FONDO,
+        fg="white"
+    )
 
-        else:
+    texto.pack()
 
-            print("\nOpcion invalida")
-            time.sleep(1)
+# ====================================================
+# BOTONES
+# ====================================================
 
+def crear_boton(texto, comando):
 
-portada()
-menu()
+    tk.Button(
+        menu_frame,
+        text=texto,
+        font=("Segoe UI", 12, "bold"),
+        bg=BOTON,
+        fg="white",
+        relief="flat",
+        height=2,
+        command=comando
+    ).pack(
+        fill="x",
+        padx=10,
+        pady=5
+    )
+
+# ====================================================
+# MENU
+# ====================================================
+
+titulo_menu = tk.Label(
+    menu_frame,
+    text="GRUPO 54",
+    font=("Segoe UI", 18, "bold"),
+    bg=MENU,
+    fg="white"
+)
+
+titulo_menu.pack(pady=20)
+
+crear_boton("🏠 Inicio", pantalla_inicio)
+crear_boton("📚 Tarea 2", tarea2)
+crear_boton("📖 Tarea 3", tarea3)
+crear_boton("🚀 Tarea 4", tarea4)
+crear_boton("🏆 Créditos", creditos)
+
+# ====================================================
+# INICIO
+# ====================================================
+
+pantalla_inicio()
+
+ventana.mainloop()
