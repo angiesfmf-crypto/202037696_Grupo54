@@ -10,6 +10,8 @@ Integrantes:
 
 • Jhon Mauricio Morales Ruales
 
+• Cristian Alejandro Tovar Garcia
+
 
 Grupo: 54
 
