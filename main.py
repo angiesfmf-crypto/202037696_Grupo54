@@ -123,6 +123,69 @@ for ciclo in range(50):
         caudal -= 2.0
 
 print("\nControl de caudal finalizado.")''',
+        "Jhon": r'''# TAREA 2 - LENGUAJES INTERPRETADOS
+# Escenario 1: Control de temperatura en autoclave de alimentos (MAX31855)
+# Autor: Jhon Mauricio Morales Ruales
+
+import math
+
+MAX_LECTURAS = 100  # Límite de seguridad: el lazo siempre termina
+
+# Validación de la entrada: solo se acepta un número real
+while True:
+    try:
+        temperatura = float(input(
+            "Ingrese la temperatura inicial del autoclave en °C "
+            "(escriba un número, ej: 110): "
+        ))
+    except ValueError:
+        print("❌ Error: debe ingresar un NÚMERO (ejemplo: 110), "
+              "no letras ni símbolos.")
+        print("   La temperatura se compara con los umbrales de "
+              "esterilización, y el texto no se puede calcular.")
+        continue
+    if not math.isfinite(temperatura):
+        print("❌ Error: la temperatura debe ser un número real.")
+        print("   Valores como nan o inf no son una lectura válida "
+              "del termopar MAX31855.")
+        continue
+    break
+
+sistema_activo = True
+lecturas = 0
+print(f"Supervisión iniciada (T_inicial: {temperatura:.1f} °C)")
+
+while sistema_activo and lecturas < MAX_LECTURAS:
+    lecturas += 1
+
+    # 1. Parada de emergencia por temperatura crítica (> 130 °C)
+    if temperatura > 130:
+        print(f"[{temperatura:.1f} °C] ALERTA CRÍTICA: "
+              "Parada de emergencia.")
+        sistema_activo = False  # Interrumpe el lazo
+
+    # 2. Calentamiento (< 115 °C)
+    elif temperatura < 115:
+        print(f"[{temperatura:.1f} °C] Estado: Calentando autoclave.")
+        temperatura += 2
+
+    # 3. Fase estable de esterilización (115 °C - 121 °C)
+    elif 115 <= temperatura <= 121:
+        print(f"[{temperatura:.1f} °C] Estado: Fase estable de "
+              "esterilización.")
+        temperatura += 1
+
+    # 4. Sobretemperatura (> 121 °C y <= 130 °C)
+    else:
+        print(f"[{temperatura:.1f} °C] ADVERTENCIA: Sobretemperatura, "
+              "riesgo para el producto.")
+        temperatura += 3  # Simula que sigue subiendo hacia la parada
+
+if sistema_activo:
+    print(f"\nSe alcanzó el límite de seguridad de {MAX_LECTURAS} "
+          "lecturas.")
+
+print("\n=== CONTROL DEL AUTOCLAVE FINALIZADO ===")''',
         "Cristian": r'''# TAREA 2 - LENGUAJES INTERPRETADOS
 # Escenario 5: Gestión de voltaje en banco de baterías de nodo UNAD (INA219)
 # Autor: Cristian Alejandro Tovar Garcia
@@ -351,6 +414,76 @@ while True:
           "solar; cualquier otro texto no corresponde a un hardware.")
 
 consultar_registro(consulta)''',
+        "Jhon": r'''# TAREA 3 - LENGUAJES INTERPRETADOS
+# Mapa de registros del sensor ambiental BME680
+# Autor: Jhon Mauricio Morales Ruales
+
+mapa_bme680 = {
+    "0x60": {
+        "status": True,
+        "calib_val": 12,
+        "limit": 100
+    },
+    "0x61": {
+        "status": True,
+        "calib_val": 55,
+        "limit": 200
+    },
+    "0x62": {
+        "status": False,
+        "calib_val": 88,
+        "limit": 90
+    }
+}
+
+MAX_INTENTOS = 5
+intentos = 0
+
+print("=== SISTEMA DE CONSULTA SEGURA BME680 ===")
+print("Direcciones: 0x60, 0x61, 0x62")
+print("Campos: status, calib_val, limit")
+
+while intentos < MAX_INTENTOS:
+    consulta = input(
+        "\nIngrese una dirección (0x60, 0x61, 0x62), un campo "
+        "(status, calib_val, limit) o SALIR: "
+    ).strip().lower()
+
+    if consulta == "salir":
+        print("Sesión finalizada por el usuario.")
+        break
+
+    intentos += 1
+
+    # Buscar una dirección hexadecimal
+    datos = mapa_bme680.get(consulta)
+
+    if datos is not None:
+        print(f"\nDirección: {consulta}")
+        print("Especificaciones:")
+        for campo, valor in datos.items():
+            print(f"  {campo}: {valor}")
+
+    else:
+        # Buscar un nombre de campo en todas las direcciones
+        encontrado = False
+        for direccion, registro in mapa_bme680.items():
+            if consulta in registro:
+                print(f"{direccion} -> {consulta}: {registro[consulta]}")
+                encontrado = True
+
+        if not encontrado:
+            print(f"❌ Error: '{consulta}' no es una dirección ni un "
+                  "campo válido.")
+            print("   Escriba 0x60, 0x61 o 0x62, o uno de los campos "
+                  "status, calib_val o limit.")
+
+    print(f"Consulta {intentos}/{MAX_INTENTOS}")
+
+if intentos == MAX_INTENTOS:
+    print("\nSe alcanzó el máximo de consultas.")
+
+print("\n=== PROGRAMA FINALIZADO ===")''',
         "Cristian": r'''# TAREA 3 - LENGUAJES INTERPRETADOS
 # Escenario 2: Mapa de memoria del sensor MPU6050 (datasheet del fabricante)
 # Autor: Cristian Alejandro Tovar Garcia
@@ -556,6 +689,94 @@ print("Últimos 4 resultados:", resultado[-4:])
 
 print("\n" + "-" * 50)
 print(f"Ángulos procesados         : {len(resultado)}")
+print(f"Tiempo original            : {t_original:.3f} ms")
+print(f"Tiempo optimizado          : {t_optimizado:.3f} ms")
+print(f"Reducción del tiempo de CPU: {reduccion:.2f} %")
+print(f"Aceleración                : {aceleracion:.1f} veces más rápido")
+print(f"Mismo resultado en ambas versiones: {texto_igual}")
+print("-" * 50)''',
+        "Jhon": r'''# TAREA 4 - LENGUAJES INTERPRETADOS
+# Escenario 1: Procesamiento de alertas por sobrecorriente en subestación
+# Autor: Jhon Mauricio Morales Ruales
+import random
+import time
+
+LIMITE_CORRIENTE_A = 25.0
+
+# Historial de lecturas de corriente de la subestación (30 000 datos)
+historial_corriente = [1.5, 2.0, 12.8, 4.5, 30.2, 1.1] * 5000
+
+
+def verificar_sobrecorriente_original(valor, historial):
+    """Algoritmo original: busca la lectura en la lista completa, O(N)."""
+    existe = valor in historial
+    return existe, existe and valor > LIMITE_CORRIENTE_A
+
+
+def verificar_sobrecorriente(valor, lecturas_registradas):
+    """Algoritmo optimizado: busca la lectura en un conjunto, O(1)."""
+    existe = valor in lecturas_registradas
+    return existe, existe and valor > LIMITE_CORRIENTE_A
+
+
+repeticiones = 5
+
+print("=" * 50)
+print("ALERTAS DE SOBRECORRIENTE - SUBESTACIÓN")
+print("=" * 50)
+print("Midiendo tiempos de CPU, espere un momento...")
+
+# Consultas de prueba: valores del historial y valores que no existen
+generador = random.Random(42)
+consultas = [
+    generador.choice([30.2, 12.8, 4.5, 1.5, 99.9, 0.7])
+    for _ in range(2000)
+]
+
+# Costo único de convertir el historial en un conjunto (set)
+inicio = time.perf_counter()
+lecturas_registradas = set(historial_corriente)
+t_conjunto = (time.perf_counter() - inicio) * 1000
+
+# Versión original: búsqueda lineal en la lista
+tiempos_original_ms = []
+for _ in range(repeticiones):
+    inicio = time.perf_counter()
+    resultado_original = [
+        verificar_sobrecorriente_original(valor, historial_corriente)
+        for valor in consultas
+    ]
+    tiempos_original_ms.append((time.perf_counter() - inicio) * 1000)
+
+# Versión optimizada: búsqueda en el conjunto
+tiempos_optimizado_ms = []
+for _ in range(repeticiones):
+    inicio = time.perf_counter()
+    resultado = [
+        verificar_sobrecorriente(valor, lecturas_registradas)
+        for valor in consultas
+    ]
+    tiempos_optimizado_ms.append((time.perf_counter() - inicio) * 1000)
+
+# Se toma el mínimo de las repeticiones para reducir el ruido del sistema
+t_original = min(tiempos_original_ms)
+t_optimizado = min(tiempos_optimizado_ms)
+reduccion = (1 - t_optimizado / t_original) * 100
+aceleracion = t_original / t_optimizado
+alertas = sum(1 for _, alerta in resultado if alerta)
+texto_igual = "SÍ" if resultado_original == resultado else "NO"
+
+print("\nPrimeras 5 consultas (versión optimizada):")
+for valor, (existe, alerta) in zip(consultas[:5], resultado[:5]):
+    estado = "ALERTA DE SOBRECORRIENTE" if alerta else "Normal"
+    print(f"  {valor:5.1f} A | En el historial: {existe} | {estado}")
+
+print("\n" + "-" * 50)
+print(f"Consultas procesadas       : {len(consultas)}")
+print(f"Alertas de sobrecorriente  : {alertas}")
+print("Complejidad original       : O(N) por consulta")
+print("Complejidad optimizada     : O(1) por consulta")
+print(f"Costo único de crear el set: {t_conjunto:.3f} ms")
 print(f"Tiempo original            : {t_original:.3f} ms")
 print(f"Tiempo optimizado          : {t_optimizado:.3f} ms")
 print(f"Reducción del tiempo de CPU: {reduccion:.2f} %")
