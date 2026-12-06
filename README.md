@@ -15,4 +15,4 @@ Integrantes:
 
 Grupo: 54
 
-Integración de las actividades desarrolladas por los integrantes del grupo, incluyendo estructuras de control, diccionarios anidados, optimización de algoritmos y documentación técnica en Python.
+Integración de las actividades desarrolladas por los integrantes del grupo, incluyendo estructuras de control, diccionarios anidados y optimización de algoritmos en Python.
