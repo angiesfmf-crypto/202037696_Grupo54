@@ -1,6 +1,8 @@
 import tkinter as tk
 from tkinter import scrolledtext, simpledialog
 from datetime import datetime
+import random
+import time
 
 # ==========================================
 # CONFIGURACION PRINCIPAL
@@ -499,12 +501,122 @@ def ejecutar_tarea3_cristian(max_consultas=3):
     escribir_terminal("=== PROGRAMA FINALIZADO EXITOSAMENTE ===")
 
 
-def ejecutar_tarea4_cristian():
+# Tarea 4: optimizacion del monitoreo de presion hidraulica (Escenario 3)
+UMBRAL_PRESION_ALTA_BAR = 5.0
+MENSAJE_PRESION_ALTA = "Presion alta"
+MENSAJE_PRESION_ESTABLE = "Presion estable"
+HISTORICO_BASE_BAR = [1.2, 3.4, 5.6, 2.1, 4.5] * 3000
 
+# Tiempos del codigo original medidos en Google Colab (Tarea 4, Paso 2)
+TIEMPO_COLAB_ORIGINAL_MS = 56.119
+TIEMPO_COLAB_OPTIMIZADO_MS = 0.495
+
+
+def evaluar_estado_presion(lectura_actual_bar):
+    """Devuelve el mensaje de estado segun el umbral de 5.0 bar."""
+    if lectura_actual_bar > UMBRAL_PRESION_ALTA_BAR:
+        return MENSAJE_PRESION_ALTA
+    return MENSAJE_PRESION_ESTABLE
+
+
+def verificar_presion_original(lectura_actual_bar, historico_bar):
+    """Algoritmo original: copia todo el historico en cada lectura, O(N).
+
+    Se conserva solo para comparar tiempos de CPU contra la version
+    optimizada. Devuelve el nuevo historico y el estado de la presion.
+    """
+    copia_memoria = historico_bar.copy()
+    copia_memoria.append(lectura_actual_bar)
+    return copia_memoria, evaluar_estado_presion(lectura_actual_bar)
+
+
+def verificar_cambios_histeresis(lectura_actual_bar, historico_bar):
+    """Algoritmo optimizado: agrega la lectura en el mismo lugar, O(1).
+
+    Args:
+        lectura_actual_bar: Presion medida por el transductor, en bar.
+        historico_bar: Lista donde se acumulan las lecturas.
+    """
+    historico_bar.append(lectura_actual_bar)
+    return evaluar_estado_presion(lectura_actual_bar)
+
+
+def ejecutar_tarea4_cristian(repeticiones=5):
+    """Compara en vivo el tiempo de CPU del algoritmo original y el optimizado.
+
+    Usa los mismos parametros del Colab: 1000 lecturas con semilla 42 y
+    un historico inicial de 15000 datos. Se toma el minimo de varias
+    repeticiones para reducir el ruido del sistema operativo.
+    """
     limpiar_terminal()
+    escribir_terminal("=== TAREA 4 - CRISTIAN ALEJANDRO TOVAR GARCIA ===")
+    escribir_terminal("Escenario 3: Monitoreo de presion hidraulica")
+    escribir_terminal("Midiendo tiempos de CPU, espere un momento...")
+    root.update()
 
-    escribir_terminal("TAREA 4 - CRISTIAN")
-    escribir_terminal("PENDIENTE DE INTEGRACION")
+    generador = random.Random(42)
+    lecturas = [round(generador.uniform(0.5, 7.0), 2) for _ in range(1000)]
+
+    # Version original: copia completa del historico por cada lectura
+    tiempos_original_ms = []
+    for _ in range(repeticiones):
+        historico_original = list(HISTORICO_BASE_BAR)
+        estados_original = []
+        inicio = time.perf_counter()
+        for lectura in lecturas:
+            historico_original, estado = verificar_presion_original(
+                lectura, historico_original
+            )
+            estados_original.append(estado)
+        tiempos_original_ms.append((time.perf_counter() - inicio) * 1000)
+
+    # Version optimizada: append() sobre la misma lista
+    tiempos_optimizado_ms = []
+    for _ in range(repeticiones):
+        historico_optimizado = list(HISTORICO_BASE_BAR)
+        estados_optimizado = []
+        inicio = time.perf_counter()
+        for lectura in lecturas:
+            estados_optimizado.append(
+                verificar_cambios_histeresis(lectura, historico_optimizado)
+            )
+        tiempos_optimizado_ms.append((time.perf_counter() - inicio) * 1000)
+
+    t_original = min(tiempos_original_ms)
+    t_optimizado = min(tiempos_optimizado_ms)
+    reduccion = (1 - t_optimizado / t_original) * 100
+    alertas = estados_optimizado.count(MENSAJE_PRESION_ALTA)
+    mismo_resultado = (
+        estados_original == estados_optimizado
+        and historico_original == historico_optimizado
+    )
+
+    escribir_terminal("")
+    escribir_terminal("Primeras 5 lecturas (version optimizada):")
+    for lectura, estado in zip(lecturas[:5], estados_optimizado[:5]):
+        escribir_terminal(f"  {lectura:5.2f} bar -> {estado}")
+
+    escribir_terminal("")
+    escribir_terminal(f"Lecturas procesadas      : {len(lecturas)}")
+    escribir_terminal(f"Alertas de presion alta  : {alertas}")
+    escribir_terminal(
+        f"Tamano final del historico: {len(historico_optimizado)} datos"
+    )
+    escribir_terminal(f"Tiempo original (.copy()): {t_original:.3f} ms")
+    escribir_terminal(f"Tiempo optimizado (append): {t_optimizado:.3f} ms")
+    escribir_terminal(f"Reduccion del tiempo de CPU: {reduccion:.2f} %")
+    escribir_terminal(
+        f"Aceleracion: {t_original / t_optimizado:.1f} veces mas rapido"
+    )
+    escribir_terminal(
+        "Mismas alertas e historico en ambas versiones: "
+        f"{'SI' if mismo_resultado else 'NO'}"
+    )
+    escribir_terminal("")
+    escribir_terminal(
+        f"Referencia Colab: {TIEMPO_COLAB_ORIGINAL_MS} ms -> "
+        f"{TIEMPO_COLAB_OPTIMIZADO_MS} ms (99.12 %)"
+    )
 
 # ==========================================
 # MENU LATERAL
