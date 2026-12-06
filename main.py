@@ -1222,6 +1222,7 @@ class App(tk.Tk):
         Si el programa está en pleno cálculo (sin pedir datos), termina
         en segundo plano y lo que imprima ya no se muestra.
         """
+        self.detenido = True  # Corta también el bucle entre vueltas
         if not self.corriendo:
             return
         self.detener()
