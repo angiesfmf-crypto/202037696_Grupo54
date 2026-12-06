@@ -1,0 +1,39 @@
+# TAREA 4 - LENGUAJES INTERPRETADOS
+# Escenario 5: Control de posicionamiento de servomotores
+# Autor: Julio Andres Armas Pino
+
+angulos_eje_robot = [45.5, 90.2, 12.3, 179.9] * 4000
+
+
+def procesar_coordenadas_servo():
+    """Convierte los ángulos del robot a números enteros."""
+
+    angulos_enteros = []
+
+    for angulo in angulos_eje_robot:
+        valor_final = int(angulo)
+        angulos_enteros.append(valor_final)
+
+    return angulos_enteros
+
+
+# Ejecutar el procesamiento
+resultado = procesar_coordenadas_servo()
+
+print("Cantidad de ángulos procesados:", len(resultado))
+print("Primeros 8 resultados:", resultado[:8])
+print("Últimos 4 resultados:", resultado[-4:])
+
+
+# Comparar los resultados originales y optimizados
+resultado_original = [
+    int(str(angulo).split('.')[0])
+    for angulo in angulos_eje_robot
+]
+
+resultado_optimizado = procesar_coordenadas_servo()
+
+print(
+    "¿Los resultados son iguales?:",
+    resultado_original == resultado_optimizado
+)
