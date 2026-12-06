@@ -1,0 +1,54 @@
+# TAREA 3 - LENGUAJES INTERPRETADOS
+# Escenario 5: Controlador de carga solar fotovoltaica
+# Autor: Julio Andres Armas Pino
+
+controlador_solar = {
+    "0x10": {
+        "hardware_source": "PV_ARRAY",
+        "max_safe_value": 150.0,
+        "system_flag": True
+    },
+    "0x11": {
+        "hardware_source": "BATTERY",
+        "max_safe_value": 60.0,
+        "system_flag": True
+    },
+    "0x15": {
+        "hardware_source": "LOAD_RELAY",
+        "max_safe_value": 20.0,
+        "system_flag": False
+    }
+}
+
+
+def consultar_registro(consulta):
+    consulta = consulta.strip()
+
+    # Buscar por dirección hexadecimal
+    registro = controlador_solar.get(consulta)
+
+    # Si no existe la dirección, buscar por nombre
+    if registro is None:
+        for direccion, datos in controlador_solar.items():
+            if datos.get("hardware_source") == consulta.upper():
+                registro = datos
+                break
+
+    # Mostrar el resultado
+    if registro is not None:
+        print("\nRegistro encontrado:")
+        print("Origen del hardware:", registro.get("hardware_source"))
+        print("Límite numérico:", registro.get("max_safe_value"))
+        print("Bandera del sistema:", registro.get("system_flag"))
+
+    else:
+        print("\nError controlado: no se encontró el registro.")
+        print("Verifique la dirección o el nombre ingresado.")
+
+
+print("CONSULTA DE REGISTROS DEL CONTROLADOR SOLAR")
+print("Direcciones: 0x10, 0x11, 0x15")
+print("Nombres: PV_ARRAY, BATTERY, LOAD_RELAY")
+
+consulta = input("\nIngrese una dirección o un nombre del hardware: ")
+consultar_registro(consulta)
